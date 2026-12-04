@@ -280,6 +280,12 @@ A deeper valuation band reflecting Bear/Base overlap or a larger safety margin, 
 
 Never lower a build zone solely because the stock fell. Recalculate only if fundamentals, discount rates or assumptions changed.
 
+## Stock-plugin report binding
+
+When a report is delivered through the stock plugin, read its primary tool response for the current issuer, information cutoff, share class and policy. Use the same `valuation_result.result_id` in the summary, analysis, tables and conclusion. Copy the structured results for their stated purpose. If this contract is missing or its identity conflicts with the report, withhold formal fair value and formal entry prices. Historical reports may be replayed with their original version and an archival label.
+
+Read formal fair value from `formal_anchor` and formal discounts from `formal_levels_usd`. Preserve nulls and report the outstanding evidence. A historical EPS range, researcher-submitted scenarios, v262 conditional discounts from the lower bound, technical levels and ETF NAV stress each require their own label. Two build zones require separate underwriting of endpoints and risks. Carry forward an accepted zone only when the current valuation record supports it. A different user assumption creates a separate scenario. Keep the original record available for comparison.
+
 ## Standard output
 For daily/compact use:
 
