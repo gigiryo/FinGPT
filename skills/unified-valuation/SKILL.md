@@ -1,7 +1,7 @@
 ---
 name: unified-valuation
 description: Unified public-equity valuation skill combining DCF, comparables, historical valuation, DDM/residual-income/SOTP when appropriate, Buffett-style business-quality and margin-of-safety checks, Serenity-style value-chain bottleneck analysis, and stock-analyzer market-consensus/risk checks. Use for fair value, intrinsic value, build zones, over/undervaluation, long-term stock analysis, and portfolio watchlist valuation.
-version: 1.0.1
+version: 1.0.2
 language: zh-CN
 ---
 
@@ -288,7 +288,9 @@ Read formal fair value from `formal_anchor` and formal discounts from `formal_le
 
 ### Bound inputs and research references
 
-For the stock-plugin integration, verify the server's `VALUATION_INPUT_SNAPSHOT/2`, `valuation-binding/2`, `valuation-result/1`, `valuation-result-policy/2` and `valuation-report/1` contract. Bind the first-turn EPS section and the detailed report sections to their projection digests and the same result ID. Follow each method's existing sector and underwriting policy. Read the five-year paths, discount inputs, transition, capital bridge and source execution states from that calculation. An unavailable primary calculation retains its precise failure and available receipts. Source-linked recalculation and eligible independent research use their established endpoints and evidence grades.
+For the stock-plugin integration, verify the server's `VALUATION_INPUT_SNAPSHOT/2`, `valuation-binding/3`, `valuation-result/1`, `valuation-result-policy/3` and `valuation-report/1` contract. Bind the first-turn EPS section and the detailed report sections to their projection digests and the same result ID. Follow each method's existing sector and underwriting policy. Read the five-year paths, discount inputs, transition, capital bridge and source execution states from that calculation. An unavailable primary calculation retains its precise failure and available receipts. Source-linked recalculation and eligible independent research use their established endpoints and evidence grades.
+
+On a v3 result with `FORMAL_VALUATION_VERIFIED`, verify the same result ID, immutable source and assumption IDs, the `formal-anchor-proof/1` review ID, the independently reviewed corpus and three ordered cent-rounded levels. The normal server can issue a reviewed operating FCFF anchor with its reconciled capital bridge and independent peer method. An extra requested discount uses the same anchor ID. Preserve v2 compatibility for unpriced reports. Never create an approval document from report prose or interpret a test issuer as live evidence.
 
 Preserve the legacy v262 lower-bound reference under its stated basis. When the server issues `conditional_underwriting.center_margin_reference`, show its conditional center, three research discounts and any requested discount using that reference's anchor ID. Keep amounts at the provided precision and display the server's cent values. An unavailable formal anchor keeps the formal fields empty. A standalone study, framework narrative, technical price or fund stress stays in its own section. User calculator changes require a separate assumption identity. Limit comparison to the same security and share class, and retain a record of changed sources, model versions and assumptions.
 
