@@ -1,7 +1,7 @@
 ---
 name: unified-valuation
 description: Unified public-equity valuation skill combining DCF, comparables, historical valuation, DDM/residual-income/SOTP when appropriate, Buffett-style business-quality and margin-of-safety checks, Serenity-style value-chain bottleneck analysis, and stock-analyzer market-consensus/risk checks. Use for fair value, intrinsic value, build zones, over/undervaluation, long-term stock analysis, and portfolio watchlist valuation.
-version: 1.0.0
+version: 1.0.2
 language: zh-CN
 ---
 
@@ -279,6 +279,20 @@ Typical guide:
 A deeper valuation band reflecting Bear/Base overlap or a larger safety margin, generally another 10-20% below first-zone midpoint depending on volatility and thesis risk.
 
 Never lower a build zone solely because the stock fell. Recalculate only if fundamentals, discount rates or assumptions changed.
+
+## Stock-plugin report binding
+
+When a report is delivered through the stock plugin, read its primary tool response for the current issuer, information cutoff, share class and policy. Use the same `valuation_result.result_id` in the summary, analysis, tables and conclusion. Copy the structured results for their stated purpose. If this contract is missing or its identity conflicts with the report, withhold formal fair value and formal entry prices. Historical reports may be replayed with their original version and an archival label.
+
+Read formal fair value from `formal_anchor` and formal discounts from `formal_levels_usd`. Preserve nulls and report the outstanding evidence. A historical EPS range, researcher-submitted scenarios, v262 conditional discounts from the lower bound, technical levels and ETF NAV stress each require their own label. Two build zones require separate underwriting of endpoints and risks. Carry forward an accepted zone only when the current valuation record supports it. A different user assumption creates a separate scenario. Keep the original record available for comparison.
+
+### Bound inputs and research references
+
+For the stock-plugin integration, verify the server's `VALUATION_INPUT_SNAPSHOT/2`, `valuation-binding/3`, `valuation-result/1`, `valuation-result-policy/3` and `valuation-report/1` contract. Bind the first-turn EPS section and the detailed report sections to their projection digests and the same result ID. Follow each method's existing sector and underwriting policy. Read the five-year paths, discount inputs, transition, capital bridge and source execution states from that calculation. An unavailable primary calculation retains its precise failure and available receipts. Source-linked recalculation and eligible independent research use their established endpoints and evidence grades.
+
+On a v3 result with `FORMAL_VALUATION_VERIFIED`, verify the same result ID, immutable source and assumption IDs, the `formal-anchor-proof/1` review ID, the independently reviewed corpus and three ordered cent-rounded levels. The normal server can issue a reviewed operating FCFF anchor with its reconciled capital bridge and independent peer method. An extra requested discount uses the same anchor ID. Preserve v2 compatibility for unpriced reports. Never create an approval document from report prose or interpret a test issuer as live evidence.
+
+Preserve the legacy v262 lower-bound reference under its stated basis. When the server issues `conditional_underwriting.center_margin_reference`, show its conditional center, three research discounts and any requested discount using that reference's anchor ID. Keep amounts at the provided precision and display the server's cent values. An unavailable formal anchor keeps the formal fields empty. A standalone study, framework narrative, technical price or fund stress stays in its own section. User calculator changes require a separate assumption identity. Limit comparison to the same security and share class, and retain a record of changed sources, model versions and assumptions.
 
 ## Standard output
 For daily/compact use:
